@@ -2,9 +2,11 @@
 
 The DJI FPV system uses a shared architecture between the Goggles, Air Unit, and Vista.
 
-The main processor is a P1 (seemingly codenamed Eagle), an ARM ??? with several coprocessors onboard.
+The main processor is a P1 (seemingly codenamed Eagle), a dual-core ARM processor with several coprocessors onboard. At least two Ceva XC4500 and one Ceva X1643 DSP are known so far, as well as a TrustZone with CryptoCell.
 
-The system runs an Android kernel and base userland, but does not use Android UI services like SurfaceFlinger or MediaServer.
+The system runs Linux on one core and a custom real-time application on the second core.
+
+On the Linux core, there's an Android kernel and base userland, not Android UI services like SurfaceFlinger or MediaServer.
 
 For this reason, basic Android principles and services are all in play:
 
@@ -30,7 +32,7 @@ In /system/lib:
 
 The base RF communication between the Goggles and Air Unit/Vista happens through a baseband OS called, rather simply, SDR, which runs on a second core on the same P1 processor, with shared address space. Division between the RTOS and Linux seems to be through simple core affinity - Linux gets one core and the RF baseband gets the other core. Communication between the two systems happens through the "SDRS" system by a combination of a proprietary ICC (Inter Core Communication) system, by virtual modem devices called "dmi" which are exposed in /dev by the `pigeon_modem` module (using the ICC framework under the covers), and by simply mapping buffers by opening /dev/mem since address space is shared.
 
-UI is driven through a DirectFB mux - dji_glasses takes over DirectFB and something at a lower level (ICC-based, I think, again) handles the mux between the overlay DirectFB and the raw video data from the baseband. An example of using DirectFB can be found at https://github.com/fpv-wtf/dfbdoom . 
+UI is driven through a DirectFB mux - dji_glasses takes over DirectFB and something at a lower level using ICC and the "DMI devices" handles the mux between the overlay DirectFB and the raw video data from the baseband. An example of using DirectFB can be found at https://github.com/fpv-wtf/dfbdoom . 
 
 There are a few interesting kernel modules, as well:
 
