@@ -28,13 +28,13 @@ In /system/lib:
 * libtp1801_gui.so : The Embedded Wizard GUI framework
 * libduml_*.so : The frameworks used by all shared DJI applications. FRWK and HAL contain hardware abstraction. OSAL contains OS Abstraction - basically RTOS primitives built on top of PThreads. Util contains... utilities. 
 
-The base RF communication between the Goggles and Air Unit/Vista happens through a baseband OS called, rather simply, SDR, which runs on a second core on the same P1 processor, with shared address space. Division between the RTOS and Linux seems to be through simple core affinity - Linux gets one core and the RF baseband gets the other core. Communication between the two systems happens through the "SDRS" system by a combination of a proprietary ICC (Inter Core Communication) system and by simply mapping buffers by opening /dev/mem since address space is shared.
+The base RF communication between the Goggles and Air Unit/Vista happens through a baseband OS called, rather simply, SDR, which runs on a second core on the same P1 processor, with shared address space. Division between the RTOS and Linux seems to be through simple core affinity - Linux gets one core and the RF baseband gets the other core. Communication between the two systems happens through the "SDRS" system by a combination of a proprietary ICC (Inter Core Communication) system, by virtual modem devices called "dmi" which are exposed in /dev by the `pigeon_modem` module (using the ICC framework under the covers), and by simply mapping buffers by opening /dev/mem since address space is shared.
 
 UI is driven through a DirectFB mux - dji_glasses takes over DirectFB and something at a lower level (ICC-based, I think, again) handles the mux between the overlay DirectFB and the raw video data from the baseband. An example of using DirectFB can be found at https://github.com/fpv-wtf/dfbdoom . 
 
 There are a few interesting kernel modules, as well:
 
-* pigeon_modem - this seems to provide the virtual networking interface which tunnels IP over the SDR radio link.
+* pigeon_modem - this seems to provide the virtual networking interface which tunnels IP over the SDR radio link. It also provides /dev/dmi* devices which are used to, for example, stream video to and from the SDR baseband.
 * icc_chnl_v2 - this is used by pigeon_modem to accomplish Inter Core Communication (ICC) with the SDR OS. It includes the usual queue, mailbox, and shared buffer primitives, seemingly with support for polling and interrupt driven queues and mailboxes.
 * eagle-dsp - responsible for firmware upload and communication with a proprietary DSP coprocessor.
 * linux_fusion - this is the DirectFB Fusion IPC driver. Fusion IPC seems to only be used for display tasks as far as I can tell, with DJI IPC mechanisms used in most places instead.
