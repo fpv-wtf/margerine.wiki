@@ -2,7 +2,7 @@
 
 The DJI FPV system uses a shared architecture between the Goggles, Air Unit, and Vista.
 
-The main processor is a P1, an ARM ??? with several coprocessors onboard.
+The main processor is a P1 (seemingly codenamed Eagle), an ARM ??? with several coprocessors onboard.
 
 The system runs an Android kernel and base userland, but does not use Android UI services like SurfaceFlinger or MediaServer.
 
@@ -28,11 +28,18 @@ In /system/lib:
 * libtp1801_gui.so : The Embedded Wizard GUI framework
 * libduml_*.so : The frameworks used by all shared DJI applications. FRWK and HAL contain hardware abstraction. OSAL contains OS Abstraction - basically RTOS primitives built on top of PThreads. Util contains... utilities. 
 
-The base RF communication between the Goggles and Air Unit/Vista happens through a baseband OS called, rather simply, SDR, which runs on the same P1 processor, with shared address space. Division between the RTOS and Linux seems to be through simple core affinity - Linux gets one core and the RF baseband gets the other core. Communication between the two systems happens through the "SDRS" system by simply mapping buffers in /dev/mem.
+The base RF communication between the Goggles and Air Unit/Vista happens through a baseband OS called, rather simply, SDR, which runs on a second core on the same P1 processor, with shared address space. Division between the RTOS and Linux seems to be through simple core affinity - Linux gets one core and the RF baseband gets the other core. Communication between the two systems happens through the "SDRS" system by a combination of a proprietary ICC (Inter Core Communication) system and by simply mapping buffers by opening /dev/mem since address space is shared.
 
-There is also a kernel module called pigeon_modem which seems to use a hardware interrupt mechanism called "ICC" as well as shared memory channels to create a virtual networking device which tunnels IP packets between nodes.
+UI is driven through a DirectFB mux - dji_glasses takes over DirectFB and something at a lower level (ICC-based, I think, again) handles the mux between the overlay DirectFB and the raw video data from the baseband. An example of using DirectFB can be found at https://github.com/fpv-wtf/dfbdoom . 
 
-UI is driven through a DirectFB mux - dji_glasses takes over DirectFB and something at a lower level handles the mux between the overlay DirectFB and the raw video data from the baseband. An example of using DirectFB can be found at https://github.com/fpv-wtf/dfbdoom . 
+There are a few interesting kernel modules, as well:
+
+* pigeon_modem - this seems to provide the virtual networking interface which tunnels IP over the SDR radio link.
+* icc_chnl_v2 - this is used by pigeon_modem to accomplish Inter Core Communication (ICC) with the SDR OS. It includes the usual queue, mailbox, and shared buffer primitives, seemingly with support for polling and interrupt driven queues and mailboxes.
+* eagle-dsp - responsible for firmware upload and communication with a proprietary DSP coprocessor.
+* linux_fusion - this is the DirectFB Fusion IPC driver. Fusion IPC seems to only be used for display tasks as far as I can tell, with DJI IPC mechanisms used in most places instead.
+* prores-enc - it seems there's a hardware Prores encoder present (!)
+* csa_dev - I think this is some kind of checksum offload accelerator.
 
 Common things people might want to do:
 
