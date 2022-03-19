@@ -2,9 +2,9 @@
 
 The DJI FPV system uses a shared architecture between the Goggles, Air Unit, and Vista.
 
-The main processor is a P1 (seemingly codenamed Eagle), a dual-core ARM processor with several coprocessors onboard. At least two Ceva XC4500 and one Ceva X1643 DSP are known so far, as well as a TrustZone with CryptoCell.
+The main Goggles, Air Unit, and Vista processor is a DJI P1 (seemingly codenamed Pigeon), a dual-core ARM processor with several coprocessors onboard. At least two Ceva XC4500 and one Ceva X1643 DSP are known so far, as well as a TrustZone with CryptoCell. Other processors in the family include E1 (Eagle) in the FPV Drone and S1 (Sparrow) in the V2 Remote Controller.
 
-The system runs Linux on one core and a custom real-time application on the second core.
+The basic FPV system runs Linux on one core and a custom real-time application on the second core.
 
 On the Linux core, there's an Android kernel and base userland, not Android UI services like SurfaceFlinger or MediaServer.
 
