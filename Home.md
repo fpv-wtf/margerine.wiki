@@ -20,7 +20,8 @@ DJI processes communicate with one another using an event bus and a message pass
 
 The most important processes are in /system/bin , and libraries in /system/lib:
 
-* `dji_glasses` : The base DJI UI process. Has debugging symbols, so a great place to start.
+* `dji_glasses` (V1) or `dji_gls_wm150` (V2) : The base DJI DIY FPV UI process. Has debugging symbols, so a great place to start.
+* `dji_glasses` (V2) : The DJI Drone UI process. Whether to start `dji_gls_wm150` or `dji_glasses` is selected by a script at boot time, and a full reboot is required to switch modes as the Drone also uses a different baseband/SDR RTOS image. 
 * `dji_hdvt_gnd` : The "Ground Station" HD Video Transmission service.
 
 These services communicate over the DJI event bus using DUPC, a simple binary serialized / packed message bus format. `dji_mb_ctrl` and `dji_mb_parser` can be used to manipulate the message bus from userland. The messsage bus is also exposed over a USB-serial gadget, which can be communicated with using https://github.com/o-gs/dji-firmware-tools and comm_serialtalk.py , or online using https://b3yond.d3vl.com/duml/ . 
@@ -30,9 +31,13 @@ In /system/lib:
 * libtp1801_gui.so : The Embedded Wizard GUI framework
 * libduml_*.so : The frameworks used by all shared DJI applications. FRWK and HAL contain hardware abstraction. OSAL contains OS Abstraction - basically RTOS primitives built on top of PThreads. Util contains... utilities. 
 
-The base RF communication between the Goggles and Air Unit/Vista happens through a baseband OS called, rather simply, SDR, which runs on a second core on the same P1 processor, with shared address space. Division between the RTOS and Linux seems to be through simple core affinity - Linux gets one core and the RF baseband gets the other core. Communication between the two systems happens through the "SDRS" system by a combination of a proprietary ICC (Inter Core Communication) system, by virtual modem devices called "dmi" which are exposed in /dev by the `pigeon_modem` module (using the ICC framework under the covers), and by simply mapping buffers by opening /dev/mem since address space is shared.
-
 UI is driven through a DirectFB mux - dji_glasses takes over DirectFB and something at a lower level using ICC and the "DMI devices" handles the mux between the overlay DirectFB and the raw video data from the baseband. An example of using DirectFB can be found at https://github.com/fpv-wtf/dfbdoom . 
+
+The base RF communication between the Goggles and Air Unit/Vista happens through a baseband OS called, rather simply, SDR, which runs on a second core on the same P1 processor, with shared address space. The second core is sometimes referred to as CP (Coprocessor), sometimes as SDR, and sometimes as `rtos` in various places in code.
+
+Division between the RTOS and Linux seems to be through simple core affinity - Linux gets one core and the RF baseband gets the other core. Communication between the two systems happens through a combination of a proprietary ICC (Inter Core Communication) system, by virtual modem devices called "dmi" which are exposed in /dev by the `pigeon_modem` module (using the ICC framework under the covers), and by simply mapping buffers by opening /dev/mem since address space is shared.
+
+`cp_RTOS.bin` is the RTOS image for the second core. This can be extracted, along with other Coprocessor data (like the DSP code and some data) from the file called `cp.img` in an update package, using https://github.com/o-gs/dji-firmware-tools.
 
 There are a few interesting kernel modules, as well:
 
@@ -43,7 +48,7 @@ There are a few interesting kernel modules, as well:
 * prores-enc - it seems there's a hardware Prores encoder present (!)
 * csa_dev - I think this is some kind of checksum offload accelerator.
 
-Common things people might want to do:
+## Common things people might want to do:
 
 * UI Customization: the UI is defined using XML in /system/gui/xml/ . The actions triggered by GUI elements are in libtp1801_gui.so. You can arrange menus, add/remove items, etc. simply by editing the XML files.
 
