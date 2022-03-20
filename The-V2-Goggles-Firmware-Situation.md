@@ -14,6 +14,8 @@ You don't need to worry about being able to flash 0606 in future as long as you 
 
 Now, onto what's actually going on with the different versions/packages. In short, DIY mode 0606 includes a roughly equivalent version of 0000 or 0001 drone mode software and vice versa. However, the drone mode FWs all have an exception for the DIY software where instead of reporting the real flashed firmware version in the GUI and for compatibility checks, it's hard coded to appear as (and has the features of) 0606. When in doubt as to which version you're actually running, either check the menus in drone mode or what assistant reports as the current version. DIY mode menus are not reliable for determining which FW version you are actually running.
 
+**There is currently no way of flashing firmware versions not offered in DJI assistant, period!** It's being worked on.
+
 ## Margerine compatibility
 What does this mean for (future) margerine compatibility? Some time around drone mode FW 0020 (which is actually older than the downgrade disabling 0015) or earlier DJI changed out security mechanisms that are shared between both modes preventing margerine's current exploit chain from enabling root and adb. This means that 0020 is fundamentally incompatible with margerine for the time being, however can still be downgraded. 0015 is the same as 0020, but prevents all future downgrades. So, theoretically, with time permitting, we may be able to achieve compatibility with drone FWs older than 0020 and 0015.
 
