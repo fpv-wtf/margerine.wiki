@@ -56,3 +56,5 @@ There are a few interesting kernel modules, as well:
 
 * Video In. The Apple input for iOS Goggles interface is managed in dji_hdvt_gnd and libduml_frwk. These would be good places to start. Or, a custom DirectFB application which opened the USB Bulk endpoints and directly accepted data could work as well - performance optimization would be interesting. 
 
+![DJI](https://user-images.githubusercontent.com/210793/159562456-fff00c7e-4791-46fb-a584-04ce8e9b5f86.svg)
+
