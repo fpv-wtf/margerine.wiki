@@ -20,15 +20,15 @@ DJI processes communicate with one another using an event bus and a message pass
 
 The most important processes are in /system/bin , and libraries in /system/lib:
 
-* `dji_glasses` (V1) or `dji_gls_wm150` (V2) : The base DJI DIY FPV UI process. Has debugging symbols, so a great place to start.
+* `dji_glasses` (V1) or `dji_gls_wm150` (V2) : The base DJI DIY FPV UI process. Has debugging symbols, so a great place to start. This process handles rendering the overlay UI using EmbeddedWizard and DirectFB, coordinating video recording and playback using DMI devices, rendering the screensaver using direct frame buffer access, receiving button commands over the DJI event bus, and sending DJI bus messages to `dji_hdvt_gnd` to handle radio configuration actions. Notably, it does not handle real time FPV feed display, which is coordinated by `dji_hdvt_gnd`
 * `dji_glasses` (V2) : The DJI Drone UI process. Whether to start `dji_gls_wm150` or `dji_glasses` is selected by a script at boot time, and a full reboot is required to switch modes as the Drone also uses a different baseband/SDR RTOS image. 
-* `dji_hdvt_gnd` : The "Ground Station" HD Video Transmission service.
+* `dji_hdvt_gnd` : The "Ground Station" HD Video Transmission service. This handles supervising the real time video feed, by responding to DJI DUML message bus requests to tell the radio baseband what to do using DMI devices and memory mapping.
 
-These services communicate over the DJI event bus using DUPC, a simple binary serialized / packed message bus format. `dji_mb_ctrl` and `dji_mb_parser` can be used to manipulate the message bus from userland. The messsage bus is also exposed over a USB-serial gadget, which can be communicated with using https://github.com/o-gs/dji-firmware-tools and comm_serialtalk.py , or online using https://b3yond.d3vl.com/duml/ . 
+These services communicate over the DJI event bus using DUPC, a simple binary serialized / packed message bus format. `dji_mb_ctrl` and `dji_mb_parser` can be used to manipulate the message bus from userland. The messsage bus is also exposed over a USB-serial gadget, which can be communicated with using https://github.com/o-gs/dji-firmware-tools and comm_serialtalk.py , or online using https://b3yond.d3vl.com/duml/ . The DJI event bus is also forwarded between the Air Unit / Vista and the Goggles over the radio link's IP layer. 
 
 In /system/lib:
 
-* libtp1801_gui.so : The Embedded Wizard GUI framework
+* libtp1801_gui.so and libmms*.so : The Embedded Wizard GUI framework. This uses DirectFB to render widgets on the screen - the whole menu system is implemented this way using XML definitions in `/system/gui` .
 * libduml_*.so : The frameworks used by all shared DJI applications. FRWK and HAL contain hardware abstraction. OSAL contains OS Abstraction - basically RTOS primitives built on top of PThreads. Util contains... utilities. 
 
 UI is driven through a DirectFB mux - dji_glasses takes over DirectFB and something at a lower level using ICC and the "DMI devices" handles the mux between the overlay DirectFB and the raw video data from the baseband. An example of using DirectFB can be found at https://github.com/fpv-wtf/dfbdoom . 
@@ -55,3 +55,4 @@ There are a few interesting kernel modules, as well:
 * MSP / Canvas Mode OSD / etc: There are a few ways this could be done. The Vista/Air Unit serial port is just /dev/ttyS0 on the Air Unit/Vista, and the goggles have an IP network link with the Vista/AU. So a trivial way to do this would be to just pipe /dev/ttyS0 over UDP back to the goggles, and then write a custom DirectFB renderer. This would require killing the goggles UI and messing with the air side to take control of the serial port, but there is no reason it wouldn't be possible. A more elegant approach would be to patch or expand the existing UI system. MSP messages are sent over the same DUML message bus, but unfortunately they are parsed on the air side and re-encoded into specific DUML/DUPC event responses, so the system would have to be heavily extended.
 
 * Video In. The Apple input for iOS Goggles interface is managed in dji_hdvt_gnd and libduml_frwk. These would be good places to start. Or, a custom DirectFB application which opened the USB Bulk endpoints and directly accepted data could work as well - performance optimization would be interesting. 
+
