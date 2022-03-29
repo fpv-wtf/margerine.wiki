@@ -2,7 +2,7 @@ As far as we know the UI of the DJI Goggles V1/V2 are defined by 4 main pieces, 
 
 # Core 
 
-The view core is managed by `libtp1801_gui.so`, at the moment we don't have too much information about but this document will be updated with the new findings.
+The view core is managed by `libtp1801_gui.so`, at the moment we don't have too much information about it, but this document will be updated with the new findings.
 
 For now, we could say that it the binary where all the view controllers and models related to that views are defined.
 
