@@ -1,4 +1,3 @@
-# Possible Future Features
 Here's an attempt to discuss some of the frequently requested features and what might be good ways of solving them or what's already been tried. When will they get done? When somebody with the skills to do so can be bothered. Feel free to jump in. Or if you [donate](https://github.com/fpv-wtf/margerine#support-the-effort) a generous sum and add a note as to what you'd like to see, we might just prioritize it. But no promises, some of this stuff is a lot harder than others.
 
 If you don't see a feature you'd like on here, hit us up on Discord or open an [Issue](https://github.com/fpv-wtf/margerine/issues/new) and we'll at least document it here.
