@@ -17,6 +17,9 @@ There's already disabled code in the Goggles/AU for live audio and we have it wo
 ### Canvas mode for Pixel OSD
 Probably not going to happen as Canvas mode is a full bitmap overlay on top of the video stream and would require a ton of bandwidth. Doing it Air Side would be a bad time, because of focus mode / bitrate drops.
 
+### OSD recording
+Can't really be done (with reasonable effort) due to how the video pipeline works. It should however be possible to record MSP displayport data and create an offline renderer on the PC.
+
 ### Show Air Unit / Vista input voltage for users without FC
 The values are available. Likely to be added as part of/in addition to OSD mods such as MSP Display port.
 
