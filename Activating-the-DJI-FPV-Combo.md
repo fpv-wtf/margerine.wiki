@@ -21,7 +21,7 @@ Start up your Goggles and navigate to Settings, Switch to DJI HD FPV System, res
 
 If you still don't have the option your Goggles have a very old factory firmware and you'll have to wait until next week when Dronehacks should release an update that can flash your Goggles to a newer firmware and allow you to proceed.
 
-Now that you're in the HD FPV System mode (a.k.a. DIY mode used with custom built quadcopters) connect your Goggles to your PC, activate them with DJI FPV Assistant 2 and upgrade the firmware to V01.00.0606.
+Now that you're in the HD FPV System mode (a.k.a. DIY mode used with custom built quadcopters) connect your Goggles to your PC, activate them with DJI FPV Assistant 2 and upgrade/downgrade the firmware to V01.00.0606. Ignore the current version as shown in the header of the assistant window, re-flash the firmware in any case.
 ### Rooting the Goggles
 In order to be able to get rid of the forced upgrade state in your Goggles later, we'll need to root the Goggles with margerine while in DIY mode. Open up the Command Prompt (or Powershell) and navigate to wherever you downloaded and extracted margerine. To get everything ready run:
 
