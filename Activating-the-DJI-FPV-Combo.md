@@ -29,7 +29,7 @@ In order to be able to get rid of the forced upgrade state in your Goggles later
 Now power up your Goggles, connect them via USB and run:
 
     node margerine.js unlock
-If you get the error **waving wand, result e0/e1/e2** restart your Goggles and try again. If that doesn't help check out the Troubleshooting tips in the margerine [README](https://github.com/fpv-wtf/margerine).
+If you get the error **waving wand, result e0** restart your Goggles and try again. If that doesn't help check out the Troubleshooting tips in the margerine [README](https://github.com/fpv-wtf/margerine).
 
 Now you should see the following in the command output:
 
