@@ -59,6 +59,6 @@ Congrats! The forced upgrade state should be gone, all your devices activated an
 
 If you want to purchase a Dronehacks license to remove some limits on your Drone, then now is a good time to use the free version to downgrade your Drone back down to V01.02.0000. Dronehacks Pro license will also allow you to root your drone for low level access if you so wish.
 ### Have fun and fly responsibly
-With great power comes great responsibility. Don't stain the FPV community's image and get us regulated even harder by doing stupid stuff in No Fly Zones. If you're the idiot that gets his stunts on the news we'll laugh really hard at you and newer talk to you again.
+With great power comes great responsibility. Don't stain the FPV community's image and get us regulated even harder by doing stupid stuff in No Fly Zones. If you're the idiot that gets their stunts on the news we'll laugh really hard at you and newer talk to you again.
 
 Please consider [donating](https://www.buymeacoffee.com/fpv.wtf) if you found this guide useful. BTC and ETC addresses also available in the margerine [README](https://github.com/fpv-wtf/margerine#support-the-effort).
