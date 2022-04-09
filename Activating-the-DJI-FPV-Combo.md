@@ -47,7 +47,7 @@ Use the Dronehacks client you downloaded to flash the V01.02.0020 firmware you d
 
 **Make sure to read the whole proceeding paragraph before proceeding or you'll get your Goggles in a bad state.** 
 
-Now, connect your Goggles (with the Drone powered up) to the DJI Fly app on your phone and activate the drone. **This is very important** - disconnect your Goggles from your phone **as soon as the drone is done activating** and the Goggles 0015 firmware starts downloading (don't worry, it's safe even if it's managed to already start uploading the firmware to the Goggles). Your Goggles will now be in a forced upgrade state, but don't worry, we can fix this, since we rooted with margerine earlier.
+Now, connect your Goggles (with the Drone and RC powered up and bound) to the DJI Fly app on your phone and activate the drone. **This is very important** - disconnect your Goggles from your phone **as soon as the drone is done activating** and the Goggles 0015 firmware starts downloading (don't worry, it's safe even if it's managed to already start uploading the firmware to the Goggles). Your Goggles will now be in a forced upgrade state, but don't worry, we can fix this, since we rooted with margerine earlier.
 ### Fixing the Goggles forced upgrade state
 Connect your Goggles back up to your PC and go back to the folder where you ran adb previously. Now run:
 
