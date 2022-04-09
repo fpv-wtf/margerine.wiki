@@ -17,7 +17,7 @@ Finally, keep in mind this will very likely void your warranty.
  - Minimal ability with the command line (navigating to downloaded folders and running commands as instructed)
  - Patience!
 ### Activating the Goggles
-Start up your Goggles and navigate to Settings, About, Switch to DJI Digital FPV System (last entry in menu, you'll need to scroll down), restart your Goggles when instructed to do so on screen. If you don't see this option, try pairing your Goggles to your FPV Drone (without activating or going online!), restart the Goggles and check again. 
+Start up your Goggles and navigate to Settings, About, Switch to DJI Digital FPV System (last entry in menu, you'll need to scroll down), restart your Goggles when instructed to do so on screen. If you don't see this option, try pairing your Goggles to your FPV Drone (without activating or going online!), restart the Goggles and check again. If that doesn't work, take your PC offline and connect your Goggles to DJI FPV Assistant 2 on your PC and then check again if the option to switch modes showed up.
 
 If you still don't have the option your Goggles have a very old factory firmware and you'll have to wait until next week when Dronehacks should release an update that can flash your Goggles to a newer firmware and allow you to proceed.
 
