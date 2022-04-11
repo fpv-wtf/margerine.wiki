@@ -27,7 +27,9 @@ The values are available. Likely to be added as part of/in addition to OSD mods 
 Low hanging fruit, not that useful, but why not? Can already be done in a hacky manner, waiting for package management to be published.
 
 ### Video In
-It should be possible to re-use the DVR / iOS simulator code-path to enable video in on Goggles. This would take the form of an h264 stream. A good start would be to port the [Moonlight Embedded](https://github.com/moonlight-stream/moonlight-embedded) client for compatibility with Nvidia Gamestreaming/[Sunshine](https://github.com/loki-47-6F-64/sunshine) server.
+While the Goggles do not have the required hardware to do HDMI in (or out), it should be possible to re-use the DVR / iOS simulator code-path to enable video in on Goggles. This would take the form of an h264 stream. A good start would be to port the [Moonlight Embedded](https://github.com/moonlight-stream/moonlight-embedded) client for compatibility with Nvidia Gamestreaming/[Sunshine](https://github.com/loki-47-6F-64/sunshine) server.
+
+An alternative approach could be the use of USB HDMI capture dongles, but that would require achieving the capability of building Linux kernel modules (see Wifi dongles/Ethernet adapters below) and would likely have worse delay than using direct GPU encoding on the host PC.
 
 ### Support for DVR while USB Video out is being used
 The main issue here currently is that when a USB host is connected the SD card gets exported as storage to the host and de-attached from the Goggles. It should be possible to override this one way or another.
