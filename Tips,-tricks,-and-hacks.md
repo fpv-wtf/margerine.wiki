@@ -19,6 +19,6 @@ You can now run:
 vi /path/to/file
 ```
 
-The same can be done for other `busybox` functions you are interested in like `unzip`, `wget` or `less`. A full set of functions will be shown if you simply run `busybox` without any parameters.
+The same can be done for other `busybox` functions you are interested in like `ping`, `unzip`, `wget` or `less`. A full set of functions will be shown if you simply run `busybox` without any parameters.
 
 > Those symlinks will persist between reboots and powercycles.
