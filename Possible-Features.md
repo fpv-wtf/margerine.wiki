@@ -31,6 +31,9 @@ While the Goggles do not have the required hardware to do HDMI in (or out), it s
 
 An alternative approach could be the use of USB HDMI capture dongles, but that would require achieving the capability of building Linux kernel modules (see Wifi dongles/Ethernet adapters below) and would likely have worse delay than using direct GPU encoding on the host PC.
 
+### Video out for AV-IN mode
+Currently USB video out only works for digital transmissions, no image in AV-IN/analogue mode. Needs research.
+
 ### Support for DVR while USB Video out is being used
 The main issue here currently is that when a USB host is connected the SD card gets exported as storage to the host and de-attached from the Goggles. It should be possible to override this one way or another.
 
@@ -56,6 +59,12 @@ Someone once mentioned this. I don't know anything about Mavlink or why you'd wa
 ### The 13.3km limit
 It's probably somewhere deep in the [CP RTOS](https://github.com/fpv-wtf/margerine/wiki#dji-fpv-architecture) code. The limit was increased in 0600, so diffing CP for earlier versions against 0060 might be a good start. 0600 also added 50mbit mode though, so good luck digging. jaanuke spotted that in 0600 a parameter in CP RTA7 was changed from 32 to 63, which could be LTE Timing Advance. The experts all agree: here be dragons. Proceed at your own risk and be sure to share pics if you bring forth the apocalypse, get raided by the FCC or just have your wing crash and burn.
 
+### Support for V01.02.0000 on the V2 Goggles
+FPV Drone users get a version mismatch warning otherwise and USB Video out is not supported on the DIY mode 0606 fw. Users may need to run the initial exploit on 0606, but since adb sticks around on the V2s after firmware upgrades we would just need to re-patch the startup scripts to enable mods for DIY mode on V01.02.0000. Mods not relying on direct binary patching/fixed memory addresses should be compatible.
+
+### Support for newer (0015 and up) FW versions
+Requires a fundamentally new exploit chain. Some day for sure, but don't hold your breath.
+
 ### Linux support for margerine
 As mentioned in the README, the USB stack on Linux behaves weirdly compared to Windows / OS X. The relevant code is in the currently obfuscated parts of margerine so you can't really do much about it your self, sorry. We have some ideas on how to solve it and hope to get around to it soon.
 
@@ -64,6 +73,3 @@ Not currently required, but can be useful in future if DJI stops serving vulnera
 
 ### Activation for V2 Goggles / FPV Drone without official methods.
 Unlikely to be ever released as this enables theft and warranty fraud.
-
-### Support for newer FW versions
-Requires a fundamentally new exploit chain. Some day for sure, but don't hold your breath.
