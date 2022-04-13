@@ -80,7 +80,7 @@ Unfortunately DNS resolution is broken with the busybox tools like `ping`, `wget
 
 > There are known issues with DNS functionality in statically-linked glibc programs (like busybox in this case), because libnss must be dynamically loaded. Building a uClibc toolchain and linking busybox against that would resolve this.
 
-You can get an official [busybox build](https://busybox.net/downloads/binaries/1.31.0-defconfig-multiarch-musl/busybox-armv7m), push that to your goggles/airunit and use that instead:
+You can get an official [busybox build](https://busybox.net/downloads/binaries/1.31.0-defconfig-multiarch-musl/busybox-armv7l), push that to your goggles/airunit and use that instead:
 
 ```
 wget https://busybox.net/downloads/binaries/1.31.0-defconfig-multiarch-musl/busybox-armv7m
