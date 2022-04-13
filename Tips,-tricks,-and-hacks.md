@@ -129,7 +129,7 @@ Install entware:
 wget -O - http://bin.entware.net/armv7sf-k3.2/installer/alternative.sh | sh
 ```
 
-Install and run dropbear:
+Install and run dropbear SSH server:
 ```
 /opt/bin/opkg install dropbear
 /opt/sbin/dropbear -p 22 -a
@@ -140,10 +140,11 @@ Now you can connect via ssh - the default password for the **root** user is **12
 ssh root@192.168.1.21
 ```
 
-At this point you should be set and can use entware to its full capabilities:
+At this point you should be set and can use entware to its full capabilities and change your password:
 
 ```
 opkg update
 opkg install mc
 mc
+passwd
 ```
