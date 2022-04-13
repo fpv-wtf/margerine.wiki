@@ -124,12 +124,13 @@ mount -o ro,remount /
 
 > You can obviously put this in a bash script and run after connecting, or add to the general startup script.
 
-Install entware:
+Install Entware and update your path variable:
 ```
 wget -O - http://bin.entware.net/armv7sf-k3.2/installer/alternative.sh | sh
+export PATH="/opt/bin:/opt/sbin:$PATH"
 ```
 
-Install and run dropbear SSH server:
+Optionally install and run dropbear SSH server:
 ```
 /opt/bin/opkg install dropbear
 /opt/sbin/dropbear -p 22 -a
