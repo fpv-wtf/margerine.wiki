@@ -137,7 +137,7 @@ Install and run dropbear:
 
 Now you can connect via ssh - the default password for the **root** user is **12345**:
 ```
-ssh root@root@192.168.1.21
+ssh root@192.168.1.21
 ```
 
 At this point you should be set and can use entware to its full capabilities:
