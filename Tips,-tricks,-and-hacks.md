@@ -83,10 +83,10 @@ Unfortunately DNS resolution is broken with the busybox tools like `ping`, `wget
 You can get an official [busybox build](https://busybox.net/downloads/binaries/1.31.0-defconfig-multiarch-musl/busybox-armv7l), push that to your goggles/airunit and use that instead:
 
 ```
-wget https://busybox.net/downloads/binaries/1.31.0-defconfig-multiarch-musl/busybox-armv7m
-adb push busybox-armv7m /blackbox
+wget https://busybox.net/downloads/binaries/1.31.0-defconfig-multiarch-musl/busybox-armv7l
+adb push busybox-armv7l /blackbox
 adb shell
-chmod a+x /blackbox/busybox-armv7m
+chmod a+x /blackbox/busybox-armv7l
 ```
 
 Now you can link the applets that require DNS resolution to this version of busybox:
