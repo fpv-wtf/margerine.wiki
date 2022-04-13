@@ -75,10 +75,26 @@ use `ping` to test that we can in fact connect to the outer world:
 ping 1.1.1.1
 ```
 
-#### DNS
+### DNS
 Unfortunately DNS resolution is broken with the busybox tools like `ping`, `wget` and `nslookup` and this seems to be a [known issue](https://gist.github.com/vsergeev/2391575#note):
 
 > There are known issues with DNS functionality in statically-linked glibc programs (like busybox in this case), because libnss must be dynamically loaded. Building a uClibc toolchain and linking busybox against that would resolve this.
+
+You can get an official [busybox build](https://busybox.net/downloads/binaries/1.31.0-defconfig-multiarch-musl/busybox-armv7m), push that to your goggles/airunit and use that instead:
+
+```
+wget https://busybox.net/downloads/binaries/1.31.0-defconfig-multiarch-musl/busybox-armv7m
+adb push busybox-armv7m /blackbox
+adb shell
+chmod a+x /blackbox/busybox-armv7m
+```
+
+Now you can link the applets that require DNS resolution to this version of busybox:
+```
+ln -s /blackbox/busybox-armv7l /system/bin/ping
+ln -s /blackbox/busybox-armv7l /system/bin/wget
+ln -s /blackbox/busybox-armv7l /system/bin/nslookup
+```
 
 ### Windows
 
