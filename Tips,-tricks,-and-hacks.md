@@ -55,6 +55,7 @@ sudo ip link set dev br0 up
 
 On the goggle or airunit we only need to run `dhcptool`:
 ```
+adb shell
 dhcptool rndis0
 ```
 
@@ -96,6 +97,53 @@ ln -s /blackbox/busybox-armv7l /system/bin/wget
 ln -s /blackbox/busybox-armv7l /system/bin/nslookup
 ```
 
+You will also have to set a nameserver of your choice in `/etc/resolv.conf`:
+```
+nameserver 1.1.1.1
+```
+
 ### Windows
 
 TODO...
+
+## Package manager
+To setup [Entware](https://github.com/Entware/Entware) package manager follow these steps:
+
+```
+mkdir /blackbox/entware
+```
+
+The following steps have to be repeated after each reboot:
+```
+mount -o rw,remount /
+mkdir /bin
+ln -s /system/bin/sh /bin/sh
+ln -s /blackbox/entware /opt
+mount -o ro,remount /
+```
+
+> You can obviously put this in a bash script and run after connecting, or add to the general startup script.
+
+Install entware:
+```
+wget -O - http://bin.entware.net/armv7sf-k3.2/installer/alternative.sh | sh
+```
+
+Install and run dropbear:
+```
+/opt/bin/opkg install dropbear
+/opt/sbin/dropbear -p 22 -a
+```
+
+Now you can connect via ssh - the default password for the **root** user is **12345**:
+```
+ssh root@root@192.168.1.21
+```
+
+At this point you should be set and can use entware to its full capabilities:
+
+```
+opkg update
+opkg install mc
+mc
+```
