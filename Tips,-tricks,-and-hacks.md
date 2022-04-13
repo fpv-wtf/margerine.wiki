@@ -76,7 +76,9 @@ ping 1.1.1.1
 ```
 
 #### DNS
-Unfortunately DNS resolution is broken.
+Unfortunately DNS resolution is broken with the busybox tools like `ping`, `wget` and `nslookup` and this seems to be a [known issue](https://gist.github.com/vsergeev/2391575#note):
+
+> There are known issues with DNS functionality in statically-linked glibc programs (like busybox in this case), because libnss must be dynamically loaded. Building a uClibc toolchain and linking busybox against that would resolve this.
 
 ### Windows
 
