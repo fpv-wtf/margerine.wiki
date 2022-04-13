@@ -23,7 +23,7 @@ The same can be done for other `busybox` functions you are interested in like `p
 
 > Those symlinks will persist between reboots and powercycles.
 
-## Internet connection
+## Internet connectivity
 For different use-cases it might be important for you to have internet access on your goggles or air-unit when connected to the PC. In order to do so, you have to share your internet connection from your PC to your goggles or airunit.
 
 ### Linux
