@@ -32,7 +32,10 @@ While the Goggles do not have the required hardware to do HDMI in (or out), it s
 An alternative approach could be the use of USB HDMI capture dongles, but that would require achieving the capability of building Linux kernel modules (see Wifi dongles/Ethernet adapters below) and would likely have worse delay than using direct GPU encoding on the host PC.
 
 ### Video out for AV-IN mode
-Currently USB video out only works for digital transmissions, no image in AV-IN/analogue mode. Needs research.
+Currently USB video out only works for digital transmissions, no image in AV-IN/analogue mode. Needs research. One possible approach is to try and make the RTOS encode the merged framebuffer rather than the digital video only one, that would also solve having OSD display in video out mode.
+
+### Patch AV-IN mode to not drop out when there is an interruption at the source
+Need research.
 
 ### Support for DVR while USB Video out is being used
 The main issue here currently is that when a USB host is connected the SD card gets exported as storage to the host and de-attached from the Goggles. It should be possible to override this one way or another.
