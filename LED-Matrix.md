@@ -24,6 +24,6 @@ The control "names" of the LED's are mapped as follows:
 ![image](https://user-images.githubusercontent.com/98157802/163361412-76c4b5e1-33f2-444a-90b1-1f1a68fa205d.png)
 
 # Custom Scripts with running letters
-Comming soon ....
+[Link to stylesuxx tutorial](https://github.com/stylesuxx/dji-hd-fpv-led-matrix)
 # Credit
 Discovered by :bir3d
