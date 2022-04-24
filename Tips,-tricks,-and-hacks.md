@@ -182,7 +182,7 @@ Shows a luma ramp in place of the blue screen
   
 _Free-run mode_  
   
-This will disable free-run mode and show only noise in place of the blues creen  
+This will disable free-run mode and show only noise in place of the blue screen  
 `busybox devmem 0x1020f42c 8 0x0c && busybox devmem 0x1020f430 8 0x34`  
   
   
