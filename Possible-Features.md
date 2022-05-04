@@ -40,6 +40,9 @@ Current behavior means if there's an issue with the analog signal, you'll get th
 ### Support for DVR while USB Video out is being used
 The main issue here currently is that when a USB host is connected the SD card gets exported as storage to the host and de-attached from the Goggles. It should be possible to override this one way or another.
 
+### Make Goggles beep when inactive for some amount of time
+So you don't forget to unplug your Goggles and drain your battery. Ideally timeout would be configurable. We can probably use some trivial memread to determine RTOS streaming state for example.
+
 ### Add a delay to the Goggles side when stopping automatic recording when disarming
 Would allow one to get all the gory details of all those crashes. Shouldn't be _too hard_, relevant code is probably somewhere in dji_glasses (dji_gls_wm150 on V2).
 
