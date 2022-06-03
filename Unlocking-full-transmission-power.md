@@ -1,7 +1,6 @@
 ### Enable 700mW or 1200mW output power for the DJI FPV System
 
-These instructions **do not** require rooting and are here only for reference purposes.
-The increased power output only applies in DIY mode a.k.a. DJI HD FPV System mode, **not** for the DJI FPV drone. 
+These instructions **do not** require rooting and are here only for reference purposes. The increased power output only applies when using an Air Unit or Vista, **not** for the DJI FPV drone. 
 
 First, to enable up to 700mW output:
 * Download [naco.txt](https://github.com/fpv-wtf/margerine/files/8836197/naco.txt)
