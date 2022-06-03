@@ -1,4 +1,4 @@
-# How to enable 700mW or 1200mW transmission power for the DJI FPV System
+### Enable 700mW or 1200mW output power for the DJI FPV System
 
 These instructions **do not** require rooting and are here only for reference purposes.
 The increased power output only applies in DIY mode a.k.a. DJI HD FPV System mode, **not** for the DJI FPV drone. 
