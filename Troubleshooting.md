@@ -1,0 +1,13 @@
+## When your Goggles boot slow or the GUI crashes every once in a while
+There's an (unknown) issue that writes OSD stream data into gui translation files. Use the following to restore the original files: 
+```mkdir /tmp/systwo
+mount -t ext4 /dev/block/platform/soc/f0000000.ahb/f0400000.dwmmc0/mirror/system_2 /tmp/systwo
+cp /tmp/systwo/gui/lang/* /system/gui/lang/
+sync
+/system/bin/umount -d -l /system
+sleep 1
+/system/bin/mount -o rw,remount /system
+sleep 1
+cp /tmp/systwo/gui/lang/* /system/gui/lang/
+sync
+reboot```
