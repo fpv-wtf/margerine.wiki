@@ -3,11 +3,13 @@ There's an (unknown) issue that writes OSD stream data into gui translation file
 
 To disable this behavior, edit `/system/gui/etc/diskorc.xml` (eg with vi) and change
 
-```<parameter name="addtranslations" value="true"         />```
-
+```
+<parameter name="addtranslations" value="true"         />
+```
 to
-
-```<parameter name="addtranslations" value="false"         />```
+```
+<parameter name="addtranslations" value="false"         />
+```
 
 Use the following to restore the original files: 
 ```
