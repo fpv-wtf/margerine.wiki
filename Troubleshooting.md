@@ -1,5 +1,12 @@
 ## When your Goggles boot slow or the GUI crashes every once in a while
-There's an (unknown) issue that writes OSD stream data into gui translation files. Use the following to restore the original files: 
+There's an (unknown) issue that writes OSD stream data into gui translation files. 
+
+To disable this behavior, edit `/system/gui/etc/diskorc.xml` (eg with vi) and change
+`<parameter name="addtranslations" value="true"         />`
+to
+`<parameter name="addtranslations" value="false"         />`
+
+Use the following to restore the original files: 
 ```
 mkdir /tmp/systwo
 mount -t ext4 /dev/block/platform/soc/f0000000.ahb/f0400000.dwmmc0/mirror/system_2 /tmp/systwo
