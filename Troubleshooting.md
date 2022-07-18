@@ -2,7 +2,7 @@
 
 **Just update to the latest wtfos using configurator, the issue will be fixed automatically.**
 
-**The following is here for reference purposes**.
+**The following is here for reference purposes only**.
 
 There's an (unknown) issue that writes OSD stream data into gui translation files. 
 
