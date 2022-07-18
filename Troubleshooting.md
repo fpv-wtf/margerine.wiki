@@ -1,4 +1,9 @@
 ## When your Goggles boot slow or the GUI crashes every once in a while
+
+**Just update to the latest wtfos using configurator, the issue will be fixed automatically.**
+
+**The following is here for reference purposes**.
+
 There's an (unknown) issue that writes OSD stream data into gui translation files. 
 
 To disable this behavior, edit `/system/gui/etc/diskorc.xml` (eg with vi) and change
