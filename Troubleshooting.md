@@ -1,10 +1,11 @@
-## If the services tab isn't showing any output
+## If the services tab in configurator isn't showing any output try the following in cli: 
+
 ```
 opkg install --force-reinstall dinit
 /opt/etc/init.d/S01dinit.sh start
 opkg remove tweak-prevent-force-upgrade
+reboot
 ```
-
 
 ## When your Goggles boot slow or the GUI crashes every once in a while
 
