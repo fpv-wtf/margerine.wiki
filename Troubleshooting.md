@@ -1,5 +1,5 @@
-## If the services tab in configurator isn't showing any output try the following in cli: 
-
+## If the services tab in configurator is blank
+Try the following commands in cli: 
 ```
 opkg install --force-reinstall dinit
 /opt/etc/init.d/S01dinit.sh start
