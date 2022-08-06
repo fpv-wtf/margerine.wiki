@@ -1,4 +1,4 @@
-## If wtfos dissapears or wtfos install is stuck in a loop
+## wtfos install stuck in a loop
 
 This can happen because wtfos was installed in firmware slot_2 but your goggles reset to slot_1 due to a low battery issue or some other related problem. In such a situation wtfos fails to re-install properly into slot_1 because part of it is already installed and visible in /blackbox/wtfos.
 
