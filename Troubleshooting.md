@@ -39,6 +39,8 @@ else
 fi
 ```
 
+If the script tells you it aborted for some reason, come talk to us on Discord and tell us the whole output. Otherwise you should see instructions to reboot your goggles and try installing wtfos again in the CLI output.
+
 ## If the services tab in configurator is blank
 Try the following commands in cli: 
 ```
