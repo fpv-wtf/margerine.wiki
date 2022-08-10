@@ -41,6 +41,18 @@ fi
 
 If the script tells you it aborted for some reason, come talk to us on Discord and tell us the whole output. Otherwise you should see instructions to reboot your goggles and try installing wtfos again in the CLI output.
 
+## re-flashing the inactive slot to stock
+In order to re-flash the currently inactive slot to a stock state you can run the following:
+
+```
+umount /proc/cmdline #skip on v2 goggles
+update_engine --update_package=/cache/ota.zip &
+busybox tail -f /tmp/recovery.log &
+```
+After the process is done, unrd will be set automatically so that the next time you boot the slot you just flashed will be active.
+
+On everything except V2 goggles you will neet to re-root your Goggles after this process to re-gain CLI access.
+
 ## If the services tab in configurator is blank
 Try the following commands in cli: 
 ```
