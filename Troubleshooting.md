@@ -53,6 +53,8 @@ After the process is done, unrd will be set automatically so that the next time 
 
 On everything except V2 goggles you will neet to re-root your Goggles after this process to re-gain CLI access.
 
+Rinse and repeat to restore both slots to stock on V2 Goggles. On V1 Goggles and air side one slot will always have to be rooted to be able to flash the other.
+
 ## If the services tab in configurator is blank
 Try the following commands in cli: 
 ```
