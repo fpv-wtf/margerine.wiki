@@ -1,3 +1,7 @@
+## rooting stuck in a loop
+
+If the rooting process tells you the process was a success however you are unable to find any devices to connect to from the main page of the configurator, then you are stuck in a "root loop". We're aware of this issue in the configurator and are working solve it. Since it appears to be PC dependent you may wish to try other devices you have access to. Failing that you can also use the command line [margerine](https://github.com/fpv-wtf/margerine) exploit to root as it is unaffected by the bug and then proceed to install wtfos via the configurator.
+
 ## wtfos install stuck in a loop
 
 This can happen because wtfos was installed in firmware slot_2 but your device reset to slot_1 due to a low battery issue or some other related problem. In such a situation wtfos fails to re-install properly into slot_1 because part of it is already installed and visible in /blackbox/wtfos.
