@@ -2,29 +2,15 @@ Here's an attempt to discuss some of the frequently requested features and what 
 
 If you don't see a feature you'd like on here, hit us up on [Discord](https://discord.gg/7w4KTyGpqF) or open an [Issue](https://github.com/fpv-wtf/margerine/issues/new) and we'll at least document it here.
 
-### Anti bricking measures
-The next release of margerine will make an alternate copy of /system for you to play around and ways for you to skip loading it in case you really mess something up.
 
-### Package management/App Store
-One of the higher priorities for the core team is to add a proper package manager and web based "app store" for end users to discover and install tweaks.
-
-### Live audio from an Air Unit
+### Live audio from an Air Unit on V1 Goggles
 There's already disabled code in the Goggles/AU for live audio and we have it working, but it's still hacky at the moment. Expect this to be one of the first mods available when package management is done.
-
-### MSP Displayport for full OSD
-[bri3d is working on it](https://github.com/bri3d/msp-osd). First results are very promising. Give him some time to finish everything up.
 
 ### Canvas mode for Pixel OSD
 Probably not going to happen as Canvas mode is a full bitmap overlay on top of the video stream and would require a ton of bandwidth. Doing it Air Side would be a bad time, because of focus mode / bitrate drops.
 
 ### OSD recording
 Can't really be done (with reasonable effort) due to how the video pipeline works. It should however be possible to record MSP displayport data and create an offline renderer on the PC.
-
-### Show Air Unit / Vista input voltage for users without FC
-The values are available. Likely to be added as part of/in addition to OSD mods such as MSP Display port.
-
-### Re-enable the official debug menus
-Low hanging fruit, not that useful, but why not? Can already be done in a hacky manner, waiting for package management to be published.
 
 ### Video In
 While the Goggles do not have the required hardware to do HDMI in (or out), it should be possible to re-use the DVR / iOS simulator code-path to enable video in on Goggles. This would take the form of an h264 stream. A good start would be to port the [Moonlight Embedded](https://github.com/moonlight-stream/moonlight-embedded) client for compatibility with Nvidia Gamestreaming/[Sunshine](https://github.com/loki-47-6F-64/sunshine) server.
@@ -70,9 +56,6 @@ FPV Drone users get a version mismatch warning otherwise and USB Video out is no
 
 ### Support for newer (0015 and up) FW versions
 Requires a fundamentally new exploit chain. Some day for sure, but don't hold your breath.
-
-### Linux support for margerine
-As mentioned in the README, the USB stack on Linux behaves weirdly compared to Windows / OS X. The relevant code is in the currently obfuscated parts of margerine so you can't really do much about it your self, sorry. We have some ideas on how to solve it and hope to get around to it soon.
 
 ### Custom firmware flasher
 Not currently required, but can be useful in future if DJI stops serving vulnerable FWs. DUML + ftp, easy to capture with usbpcap.
