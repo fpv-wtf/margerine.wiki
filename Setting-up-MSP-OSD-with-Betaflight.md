@@ -30,6 +30,7 @@
     1. Turn on goggles (without them being plugged in via USB)
     2. Turn on air unit (as always, make sure it has a fan blowing over it while on the bench or it will eventually overheat.)
     3. Once DJI OSD is running, press and hold goggles' Back button for 5 seconds (beyond when the display changes images.)
+        - Note: The back button is the middle button on the top-right of the goggles when they are being worn (between the record and joystick buttons)
     4. In a moment, the betaflight OSD should appear.
 
 9. Repeat steps 5-8 for all air units/flight controllers with which you want to use MSP-OSD.
