@@ -38,3 +38,21 @@ See the [Frida docs](https://frida.re/docs/home/) for more.
 ```
 frida-trace -D 192.168.42.5:5555 -i "_ZN9MMSWindow*" -x "_ZN9MMSWindow7isShownEbb*" dji_gls_wm150
 ```
+
+### Alternative method without Adb Connect
+Goggles V1 and Airunits don't support 'adb connect' so this alternative method is required.
+
+Start frida-server on goggles:
+```
+./frida-server -l 192.168.42.5
+```
+
+Connect goggles V2:
+```
+frida-trace -H 192.168.42.5 -i calloc dji_gls_wm150
+```
+
+Connect goggles V1:
+```
+frida-trace -H 192.168.42.5 -i calloc dji_glasses
+```
