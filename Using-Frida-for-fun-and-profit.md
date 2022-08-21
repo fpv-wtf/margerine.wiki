@@ -39,6 +39,9 @@ See the [Frida docs](https://frida.re/docs/home/) for more.
 frida-trace -D 192.168.42.5:5555 -i "_ZN9MMSWindow*" -x "_ZN9MMSWindow7isShownEbb*" dji_gls_wm150
 ```
 
+### Direct adb connection on host
+Get your device id from `adb devices` and replace `-D 192.168.42.5:5555` with `-D YOUR_ADB_DEVICE_ID` in above commands.
+
 ### Alternative method without Adb Connect
 Goggles V1 and Airunits don't support 'adb connect' so this alternative method is required.
 
