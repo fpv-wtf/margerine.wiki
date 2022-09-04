@@ -4,38 +4,17 @@ This can happen because wtfos was installed in firmware slot_2 but your device r
 
 Copy and paste the following script into the CLI in the configurator to try to automatically resolve the issue:
 ```
-UPDATE=/cache/ota.zip
 WTFOS_DIR=/blackbox/wtfos
 
-if [ $(unrd slot_1.status_active) == "1" ] ; then
-    if [ $(unrd slot_1.status_successful) == "1" ] ; then
-        if [ -d "$WTFOS_DIR" ] ; then
-            if [ -f "$UPDATE" ] ; then
-                if mount | grep -q '/proc/cmdline'; then
-                    echo "removing cmdline bindmount"
-                    umount /proc/cmdline
-                fi
-                echo "found $UPDATE, reflashing slot_2"
-                echo "please wait, this will take a few minutes"
-                update_engine --update_package=$UPDATE
-                unrd slot_2.status_active 0
-                unrd slot_1.status_active 1
-                echo "slot_2 restored to factory state"
-            fi
-            echo "cleaning up previous wtfos in /blackbox"
-            rm -rf "$WTFOS_DIR"
-            rm -rf /blackbox/wtfos.log
-            echo "wtfos cleaned up, please reboot your device and try installing wtfos again"
-            echo "you may use 'reboot' to do so"
-        else
-            echo "wtfos install not found, aborting"
-            exit 1
-        fi
-    else 
-        echo "slot_1 is not successful, aborting"
-    fi
-else 
-    echo "slot_1 is not active, aborting"
+if [ -d "$WTFOS_DIR" ] ; then
+    echo "cleaning up previous wtfos in /blackbox"
+    rm -rf "$WTFOS_DIR"
+    rm -rf /blackbox/wtfos.log
+    echo "wtfos cleaned up, please reboot your device and try installing wtfos again"
+    echo "you may use 'reboot' to do so"
+else
+    echo "wtfos install not found, aborting"
+    exit 1
 fi
 ```
 
