@@ -20,6 +20,13 @@ fi
 
 If the script tells you it aborted for some reason, come talk to us on Discord and tell us the whole output. Otherwise you should see instructions to reboot your device and try installing wtfos again in the CLI output.
 
+## rooted V2 Goggles stuck in FPV Drone mode
+
+```
+unrd product_type wm150_gls
+reboot
+```
+
 ## re-flashing the inactive slot to stock
 In order to re-flash the currently inactive slot to a stock state you can run the following:
 
