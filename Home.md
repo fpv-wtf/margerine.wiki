@@ -1,3 +1,5 @@
+# [This Wiki page has moved](https://github.com/fpv-wtf/wtfos/wiki)
+
 # DJI FPV Architecture
 
 The DJI FPV system uses a shared architecture between the Goggles, Air Unit, and Vista.
