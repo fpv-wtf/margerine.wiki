@@ -1,4 +1,4 @@
-# [This Wiki page has moved to the general wtfos Wiki](https://github.com/fpv-wtf/wtfos/wiki)
+# [This Wiki page has moved to the wtfos Wiki.](https://github.com/fpv-wtf/wtfos/wiki)
 
 ## ARCHIVE:
 
